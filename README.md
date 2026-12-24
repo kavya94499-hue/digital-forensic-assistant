@@ -97,27 +97,3 @@ Academic Project – Digital Forensics and Cybersecurity
 ## License
 
 This project is licensed under the MIT License. See the LICENSE file for details.
-
-
-## Project Screenshots
-
-### Login Page
-![Login Page](screenshots/login.png)
-
-### Dashboard
-![Dashboard](screenshots/dashboard.png)
-
-### Case Management
-![Case Management](screenshots/case-management.png)
-
-### Evidence Upload
-![Evidence Upload](screenshots/evidence-upload.png)
-
-### Integrity Verification
-![Integrity Verification](screenshots/integrity-verification.png)
-
-### Metadata Analysis
-![Metadata Analysis](screenshots/metadata-analysis.png)
-
-### Keyword Search
-![Keyword Search](screenshots/keyword-search.png)
