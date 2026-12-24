@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Chain of Custody</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="main-content">
+
+    <a href="{{ url_for('cases') }}">← Back to Cases</a>
+
+    <h1>Chain of Custody</h1>
+
+    <section class="welcome">
+        <h2>{{ case['title'] }}</h2>
+        <p>Case ID: {{ case['case_id'] }}</p>
+        <p>Evidence handling and investigation activity records</p>
+    </section>
+
+    <section class="activity">
+
+        <h2>Evidence Custody Records</h2>
+
+        {% if records %}
+
+        <table class="cases-table">
+
+            <tr>
+                <th>Evidence File</th>
+                <th>Activity</th>
+                <th>Previous Hash</th>
+                <th>Current Hash</th>
+                <th>Result</th>
+                <th>Date and Time</th>
+            </tr>
+
+            {% for record in records %}
+
+            <tr>
+                <td>{{ record['original_filename'] or 'N/A' }}</td>
+                <td>{{ record['activity'] }}</td>
+                <td>{{ record['previous_hash'] or 'N/A' }}</td>
+                <td>{{ record['new_hash'] or 'N/A' }}</td>
+                <td>{{ record['verification_result'] or 'N/A' }}</td>
+                <td>{{ record['created_at'] or 'N/A' }}</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+        {% else %}
+
+        <p>No custody records available for this case.</p>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+</body>
+</html>

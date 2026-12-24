@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Metadata Analysis</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="main-content">
+
+    <header>
+        <div>
+            <h1>Digital Evidence Metadata Analysis</h1>
+            <p>Forensic File Information and Metadata Extraction</p>
+        </div>
+
+        <a href="{{ url_for('home') }}">Dashboard</a>
+    </header>
+
+    <section class="welcome">
+
+        <h2>{{ case['title'] }}</h2>
+
+        <p>Case ID: {{ case['case_id'] }}</p>
+
+        <p>
+            Analyse available metadata extracted from registered
+            digital evidence files.
+        </p>
+
+    </section>
+
+    {% if metadata_records %}
+
+        {% for item in metadata_records %}
+
+        <section class="activity" style="margin-top:25px;">
+
+            <h2>{{ item['filename'] }}</h2>
+
+            <h3 style="margin-top:15px;">Evidence Information</h3>
+
+            <table class="cases-table">
+
+                <tr>
+                    <th>Information</th>
+                    <th>Details</th>
+                </tr>
+
+                <tr>
+                    <td>Filename</td>
+                    <td>{{ item['filename'] }}</td>
+                </tr>
+
+                <tr>
+                    <td>Detected File Type</td>
+                    <td>{{ item['detected_type'] }}</td>
+                </tr>
+
+                <tr>
+                    <td>File Size</td>
+                    <td>{{ item['file_size'] }} bytes</td>
+                </tr>
+
+                <tr>
+                    <td>SHA-256 Hash</td>
+                    <td style="word-break:break-all;">
+                        {{ item['sha256_hash'] }}
+                    </td>
+                </tr>
+
+            </table>
+
+            <h3 style="margin-top:20px;">Extracted Metadata</h3>
+
+            {% if item['metadata'] %}
+
+            <table class="cases-table">
+
+                <tr>
+                    <th>Metadata Field</th>
+                    <th>Extracted Value</th>
+                </tr>
+
+                {% for key, value in item['metadata'].items() %}
+
+                <tr>
+                    <td>{{ key }}</td>
+                    <td style="word-break:break-word;">
+                        {{ value }}
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+            {% else %}
+
+                <p>No metadata available for this file.</p>
+
+            {% endif %}
+
+        </section>
+
+        {% endfor %}
+
+    {% else %}
+
+        <section class="activity">
+            <h2>No Evidence Available</h2>
+            <p>Upload evidence files to begin metadata analysis.</p>
+
+            <a href="{{ url_for('case_evidence', case_pk=case['id']) }}">
+                Upload Evidence
+            </a>
+        </section>
+
+    {% endif %}
+
+    <section class="activity" style="margin-top:25px;">
+
+        <h2>Other Investigation Tools</h2>
+
+        <p>
+            <a href="{{ url_for('case_evidence', case_pk=case['id']) }}">
+                Evidence Management
+            </a>
+        </p>
+
+        <p>
+            <a href="{{ url_for('integrity_page', case_pk=case['id']) }}">
+                Integrity Verification
+            </a>
+        </p>
+
+        <p>
+            <a href="{{ url_for('search_page', case_pk=case['id']) }}">
+                Keyword Search
+            </a>
+        </p>
+
+    </section>
+
+</div>
+
+</body>
+</html>

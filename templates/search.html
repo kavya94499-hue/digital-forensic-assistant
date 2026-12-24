@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Keyword Search</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="main-content">
+
+    <a href="{{ url_for('home') }}">← Dashboard</a>
+
+    <h1>Digital Evidence Search</h1>
+
+    <section class="welcome">
+        <h2>{{ case['title'] }}</h2>
+        <p>Case ID: {{ case['case_id'] }}</p>
+        <p>Search registered evidence by filename or detected file type.</p>
+    </section>
+
+    <section class="activity">
+
+        <form method="GET"
+              action="{{ url_for('search_page', case_pk=case['id']) }}">
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Enter filename or file type..."
+                value="{{ search_query }}"
+            >
+
+            <button type="submit">Search Evidence</button>
+
+            <a href="{{ url_for('search_page', case_pk=case['id']) }}">
+                Clear Search
+            </a>
+
+        </form>
+
+        <h2>Search Results</h2>
+
+        {% if evidence %}
+
+        <table class="cases-table">
+            <tr>
+                <th>Filename</th>
+                <th>File Type</th>
+                <th>Extension</th>
+                <th>File Size</th>
+            </tr>
+
+            {% for item in evidence %}
+            <tr>
+                <td>{{ item['original_filename'] }}</td>
+                <td>{{ item['detected_type'] }}</td>
+                <td>{{ item['file_extension'] }}</td>
+                <td>{{ item['file_size'] }} bytes</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+        {% else %}
+
+            <p>No matching evidence found.</p>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+</body>
+</html>

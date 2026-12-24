@@ -1,0 +1,31 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Case Evidence</title>
+</head>
+<body>
+
+    <h1>Digital Forensic Evidence</h1>
+
+    <h3>Case ID: {{ case_pk }}</h3>
+
+    <h2>Upload Evidence File</h2>
+
+    <form
+        action="{{ url_for('upload_evidence', case_pk=case_pk) }}"
+        method="POST"
+        enctype="multipart/form-data"
+    >
+        <input
+            type="file"
+            name="evidence_file"
+            accept=".pdf,.txt,.docx,.jpg,.jpeg,.png,.csv,.zip"
+            required
+        >
+
+        <button type="submit">Upload Evidence</button>
+    </form>
+
+</body>
+</html>

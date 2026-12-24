@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Digital Forensic Assistant</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <aside class="sidebar">
+
+        <h2>🛡️ Digital Forensics</h2>
+
+        <p class="subtitle">Evidence Analysis System</p>
+
+<nav>
+    <a href="{{ url_for('home') }}" class="active">Dashboard</a>
+    <a href="{{ url_for('cases') }}">Cases</a>
+    <a href="{{ url_for('module_page', module_name='upload') }}">Evidence Upload</a>
+    <a href="{{ url_for('module_page', module_name='integrity') }}">Integrity Verification</a>
+    <a href="{{ url_for('module_page', module_name='metadata') }}">Metadata Analysis</a>
+    <a href="{{ url_for('module_page', module_name='search') }}">Keyword Search</a>
+    <a href="{{ url_for('module_page', module_name='timeline') }}">Evidence Timeline</a>
+    <a href="{{ url_for('module_page', module_name='custody') }}">Chain of Custody</a>
+    <a href="{{ url_for('module_page', module_name='reports') }}">Reports</a>
+</nav>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header>
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome to Digital Forensic Assistant</p>
+            </div>
+<div class="investigator">
+    Welcome, {{ username }}!
+    <a href="{{ url_for('logout') }}"
+       style="color: #60a5fa; margin-left: 10px;">
+        Logout
+    </a>
+</div>
+        </header>
+
+
+        <section class="welcome">
+
+            <h2>Digital Evidence Investigation</h2>
+
+            <p>
+                Upload, analyse and verify digital evidence
+                while maintaining evidence integrity.
+            </p>
+
+        </section>
+
+<section class="stats">
+
+    <div class="card">
+        <h3>Total Cases</h3>
+        <h1>{{ total_cases }}</h1>
+        <p>Registered investigations</p>
+    </div>
+
+    <div class="card">
+        <h3>Evidence Files</h3>
+        <h1>{{ total_evidence }}</h1>
+        <p>Uploaded evidence</p>
+    </div>
+
+    <div class="card">
+        <h3>Total Verifications</h3>
+        <h1>{{ total_verifications }}</h1>
+        <p>Integrity checks performed</p>
+    </div>
+
+    <div class="card">
+        <h3>Successful Matches</h3>
+        <h1>{{ successful_verifications }}</h1>
+        <p>Evidence integrity confirmed</p>
+    </div>
+
+</section>
+
+
+<section class="activity">
+
+    <h2>Investigation Modules</h2>
+
+    <div class="module-grid">
+
+        <div class="module">
+            <h3>📁 Case Management</h3>
+            <p>Create, edit and manage digital forensic investigation cases.</p>
+            <a href="{{ url_for('cases') }}">Manage Cases →</a>
+        </div>
+
+        <div class="module">
+            <h3>📤 Evidence Management</h3>
+            <p>Upload and manage digital evidence files securely.</p>
+            <a href="{{ url_for('module_page', module_name='upload') }}">Upload Evidence →</a>
+        </div>
+
+        <div class="module">
+            <h3>🔐 SHA-256 Integrity Verification</h3>
+            <p>Verify evidence integrity using cryptographic hashing.</p>
+            <a href="{{ url_for('module_page', module_name='integrity') }}">Verify Evidence →</a>
+        </div>
+
+        <div class="module">
+            <h3>🔍 Metadata Analysis</h3>
+            <p>Extract available metadata from supported evidence files.</p>
+            <a href="{{ url_for('module_page', module_name='metadata') }}">Analyse Evidence →</a>
+        </div>
+
+        <div class="module">
+            <h3>🕒 Evidence Timeline</h3>
+            <p>View recorded investigation activities and evidence events.</p>
+            <a href="{{ url_for('module_page', module_name='timeline') }}">View Timeline →</a>
+        </div>
+
+        <div class="module">
+            <h3>📄 Investigation Reports</h3>
+            <p>Generate downloadable PDF investigation reports.</p>
+            <a href="{{ url_for('module_page', module_name='reports') }}">View Reports →</a>
+        </div>
+
+        <div class="module">
+            <h3>🔎 Keyword Search</h3>
+            <p>Search registered evidence by filename or detected file type.</p>
+            <a href="{{ url_for('module_page', module_name='search') }}">Search Evidence →</a>
+        </div>
+
+        <div class="module">
+            <h3>📋 Chain of Custody</h3>
+            <p>Review recorded evidence handling and custody activities.</p>
+            <a href="{{ url_for('module_page', module_name='custody') }}">View Custody Records →</a>
+        </div>
+
+    </div>
+
+</section>
+
+
+        <footer>
+            Digital Forensic Assistant | Academic Project
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SHA-256 Integrity Verification</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="main-content">
+
+    <header>
+        <div>
+            <h1>SHA-256 Integrity Verification</h1>
+            <p>Digital Evidence Integrity Monitoring</p>
+        </div>
+        <a href="{{ url_for('home') }}">Dashboard</a>
+    </header>
+
+    <section class="welcome">
+        <h2>{{ case['title'] }}</h2>
+        <p>Case ID: {{ case['case_id'] }}</p>
+        <p>
+            Verify whether registered evidence files have remained
+            unchanged by comparing their current SHA-256 hashes
+            with their original reference hashes.
+        </p>
+    </section>
+
+    <section class="activity">
+
+        <h2>How Integrity Verification Works</h2>
+
+        <p>1. The system stores the original SHA-256 hash when evidence is uploaded.</p>
+        <p>2. Click Verify Integrity to calculate the current file hash.</p>
+        <p>3. The system compares both hashes and reports the result.</p>
+
+    </section>
+
+    <section class="activity" style="margin-top:25px;">
+
+        <h2>Registered Evidence Files</h2>
+
+        {% if evidence %}
+
+        <table class="cases-table">
+
+            <tr>
+                <th>Filename</th>
+                <th>Original SHA-256 Hash</th>
+                <th>Action</th>
+            </tr>
+
+            {% for item in evidence %}
+
+            <tr>
+
+                <td>{{ item['original_filename'] }}</td>
+
+                <td style="word-break:break-all;">
+                    {{ item['sha256_hash'] }}
+                </td>
+
+                <td>
+                    <form method="POST"
+                    action="{{ url_for('verify_evidence', evidence_pk=item['id']) }}">
+
+                        <button type="submit">
+                            Verify Integrity
+                        </button>
+
+                    </form>
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+        {% else %}
+
+            <p>No evidence uploaded to this case.</p>
+
+            <a href="{{ url_for('case_evidence', case_pk=case['id']) }}">
+                Upload Evidence
+            </a>
+
+        {% endif %}
+
+    </section>
+
+    
+<section class="activity" style="margin-top:25px;">
+
+    <h2>Integrity Verification History</h2>
+
+    {% if verification_history %}
+
+    <table class="cases-table">
+
+        <tr>
+            <th>Filename</th>
+            <th>Original Hash</th>
+            <th>Current Hash</th>
+            <th>Result</th>
+            <th>Date</th>
+        </tr>
+
+        {% for record in verification_history %}
+
+        <tr>
+            <td>{{ record['original_filename'] }}</td>
+
+            <td style="word-break:break-all;">
+                {{ record['previous_hash'] or 'Unavailable' }}
+            </td>
+
+            <td style="word-break:break-all;">
+                {{ record['new_hash'] or 'Unavailable' }}
+            </td>
+
+            <td>
+                {% if record['verification_result'] == 'MATCH' %}
+                    <strong style="color:#22c55e;">MATCH</strong>
+                {% elif record['verification_result'] == 'MISMATCH' %}
+                    <strong style="color:#ef4444;">MISMATCH</strong>
+                {% else %}
+                    <strong style="color:#f59e0b;">FILE MISSING</strong>
+                {% endif %}
+            </td>
+
+            <td>{{ record['created_at'] }}</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    {% else %}
+
+        <p>No verification history available yet.</p>
+
+    {% endif %}
+
+</section>
+
+
+    <section class="activity" style="margin-top:25px;">
+
+        <h2>Other Investigation Tools</h2>
+
+        <p>
+            <a href="{{ url_for('case_evidence', case_pk=case['id']) }}">
+                Evidence Management
+            </a>
+        </p>
+
+        <p>
+            <a href="{{ url_for('metadata_page', case_pk=case['id']) }}">
+                Metadata Analysis
+            </a>
+        </p>
+
+        <p>
+            <a href="{{ url_for('chain_of_custody', case_pk=case['id']) }}">
+                Chain of Custody
+            </a>
+        </p>
+
+    </section>
+
+</div>
+
+</body>
+</html>

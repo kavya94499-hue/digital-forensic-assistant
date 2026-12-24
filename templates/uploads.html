@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Evidence Management</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="main-content">
+
+    <header>
+        <div>
+            <h1>Evidence Management</h1>
+            <p>Digital Evidence Registration and Analysis</p>
+        </div>
+        <a href="{{ url_for('home') }}">Dashboard</a>
+    </header>
+
+    <section class="welcome">
+        <h2>{{ case['title'] }}</h2>
+        <p>Case ID: {{ case['case_id'] }}</p>
+        <p>Manage uploaded evidence and monitor its integrity.</p>
+    </section>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p style="margin:15px 0; color:#60a5fa;">
+                {{ message }}
+            </p>
+        {% endfor %}
+    {% endwith %}
+
+    <section class="activity">
+        <h2>Upload Digital Evidence</h2>
+
+        <p>
+            Select a supported evidence file. The system will
+            calculate its SHA-256 hash and register it.
+        </p>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            <label>Select evidence file</label>
+
+            <input
+                type="file"
+                name="evidence_file"
+                accept=".pdf,.txt,.docx,.jpg,.jpeg,.png,.csv,.zip"
+                required
+            >
+
+            <button type="submit">
+                Upload and Calculate SHA-256
+            </button>
+
+        </form>
+
+        <p style="margin-top:12px; color:#94a3b8;">
+            Supported formats: PDF, TXT, DOCX, JPG, JPEG, PNG, CSV and ZIP.
+        </p>
+    </section>
+
+    <section class="activity" style="margin-top:25px;">
+
+        <h2>Search Registered Evidence</h2>
+
+        <form method="GET" action="">
+            <input
+                type="text"
+                name="search"
+                placeholder="Search by filename or detected type..."
+            >
+            <button type="submit">Search</button>
+            <a href="{{ url_for('case_evidence', case_pk=case['id']) }}">
+                Clear Search
+            </a>
+        </form>
+
+    </section>
+
+    <section class="activity" style="margin-top:25px;">
+
+        <h2>Registered Evidence</h2>
+
+        <table class="cases-table">
+            <tr>
+                <th>Filename</th>
+                <th>Detected Type</th>
+                <th>Size (bytes)</th>
+                <th>SHA-256 Hash</th>
+                <th>Verification</th>
+                <th>Metadata</th>
+            </tr>
+
+            {% for item in evidence %}
+
+            <tr>
+                <td>{{ item['original_filename'] }}</td>
+
+                <td>{{ item['detected_type'] }}</td>
+
+                <td>{{ item['file_size'] }}</td>
+
+                <td style="word-break:break-all;">
+                    {{ item['sha256_hash'] }}
+                </td>
+
+                <td>
+                    <form method="POST"
+                    action="{{ url_for('verify_evidence', evidence_pk=item['id']) }}">
+                        <button type="submit">Verify</button>
+                    </form>
+                </td>
+
+                <td>
+                    <details>
+                        <summary>View Metadata</summary>
+
+                        {% if item['id'] in metadata_by_id %}
+
+                            {% for key, value in metadata_by_id[item['id']].items() %}
+                                <p>
+                                    <strong>{{ key }}:</strong> {{ value }}
+                                </p>
+                            {% endfor %}
+
+                        {% else %}
+                            <p>Metadata unavailable.</p>
+                        {% endif %}
+
+                    </details>
+                </td>
+
+            </tr>
+
+            {% else %}
+
+            <tr>
+                <td colspan="6">No evidence uploaded yet.</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </section>
+
+    <section class="activity" style="margin-top:25px;">
+
+        <h2>Investigation Tools</h2>
+
+        <p>
+            <a href="{{ url_for('integrity_page', case_pk=case['id']) }}">
+                Integrity Verification
+            </a>
+        </p>
+
+        <p>
+            <a href="{{ url_for('metadata_page', case_pk=case['id']) }}">
+                Metadata Analysis
+            </a>
+        </p>
+
+        <p>
+            <a href="{{ url_for('search_page', case_pk=case['id']) }}">
+                Keyword Search
+            </a>
+        </p>
+
+        <p>
+            <a href="{{ url_for('evidence_timeline', case_pk=case['id']) }}">
+                Evidence Timeline
+            </a>
+        </p>
+
+        <p>
+            <a href="{{ url_for('chain_of_custody', case_pk=case['id']) }}">
+                Chain of Custody
+            </a>
+        </p>
+
+        <p>
+            <a href="{{ url_for('generate_report', case_pk=case['id']) }}">
+                Generate Investigation Report
+            </a>
+        </p>
+
+    </section>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Investigation</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="main-content">
+
+    <h1>Edit Investigation Case</h1>
+
+    <form method="POST">
+
+        <label>Case ID</label>
+        <input value="{{ case['case_id'] }}" disabled>
+
+        <label>Case Title</label>
+        <input name="title" value="{{ case['title'] }}" required>
+
+        <label>Description</label>
+        <textarea name="description">{{ case['description'] or '' }}</textarea>
+
+        <label>Investigation Date</label>
+        <input type="date" name="investigation_date"
+               value="{{ case['investigation_date'] or '' }}">
+
+        <button type="submit">Save Changes</button>
+
+    </form>
+
+    <a href="{{ url_for('cases') }}">Back to Cases</a>
+
+</div>
+
+</body>
+</html>

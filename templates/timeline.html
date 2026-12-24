@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Evidence Timeline</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="main-content">
+
+    <a href="{{ url_for('cases') }}">← Back to Cases</a>
+
+    <h1>Evidence Timeline</h1>
+
+    <section class="welcome">
+        <h2>{{ case['title'] }}</h2>
+        <p>Case ID: {{ case['case_id'] }}</p>
+    </section>
+
+    <section class="activity">
+
+        <h2>Investigation Activity History</h2>
+
+        {% if events %}
+
+        <table class="timeline-table">
+
+            <tr>
+                <th>Event Type</th>
+                <th>Description</th>
+                <th>Date and Time</th>
+            </tr>
+
+            {% for event in events %}
+
+            <tr>
+                <td>{{ event['event_type'] }}</td>
+
+                <td>{{ event['event_description'] }}</td>
+
+                <td>{{ event['event_time'] }}</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+        {% else %}
+
+        <p>No timeline events recorded yet.</p>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+</body>
+</html>

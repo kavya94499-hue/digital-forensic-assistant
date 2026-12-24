@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ module_title }}</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="main-content">
+
+    <header>
+        <h1>{{ module_title }}</h1>
+        <a href="{{ url_for('home') }}">Dashboard</a>
+    </header>
+
+    <section class="welcome">
+        <h2>Select an Investigation Case</h2>
+        <p>Choose a case to access {{ module_title }}.</p>
+    </section>
+
+    <section class="activity">
+
+        {% if cases %}
+
+        <table class="cases-table">
+            <tr>
+                <th>Case ID</th>
+                <th>Case Title</th>
+                <th>Action</th>
+            </tr>
+
+            {% for case in cases %}
+            <tr>
+                <td>{{ case['case_id'] }}</td>
+                <td>{{ case['title'] }}</td>
+                <td>
+
+                    {% if module_name == 'search' %}
+                        <a href="{{ url_for('search_page', case_pk=case['id']) }}">Open Keyword Search</a>
+
+                    {% elif module_name == 'metadata' %}
+                        <a href="{{ url_for('metadata_page', case_pk=case['id']) }}">Open Metadata Analysis</a>
+
+                    {% elif module_name == 'integrity' %}
+                        <a href="{{ url_for('integrity_page', case_pk=case['id']) }}">Open Integrity Verification</a>
+
+                    {% elif module_name == 'timeline' %}
+                        <a href="{{ url_for('evidence_timeline', case_pk=case['id']) }}">Open Timeline</a>
+
+                    {% elif module_name == 'custody' %}
+                        <a href="{{ url_for('chain_of_custody', case_pk=case['id']) }}">Open Custody Records</a>
+
+                    {% elif module_name == 'reports' %}
+                        <a href="{{ url_for('generate_report', case_pk=case['id']) }}">Generate PDF Report</a>
+
+                    {% else %}
+                        <a href="{{ url_for('case_evidence', case_pk=case['id']) }}">Open Evidence</a>
+                    {% endif %}
+
+                </td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+        {% else %}
+            <p>No cases found. Create a case first.</p>
+            <a href="{{ url_for('cases') }}">Create a Case</a>
+        {% endif %}
+
+    </section>
+
+</div>
+
+</body>
+</html>
